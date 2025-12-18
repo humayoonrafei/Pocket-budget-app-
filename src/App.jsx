@@ -1,10 +1,11 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { createTheme, ThemeProvider, Container, AppBar, Toolbar, Typography, Box, BottomNavigation, BottomNavigationAction } from '@mui/material';
-import { 
-  auth, db, appId, signInAnonymously, onAuthStateChanged,
-  collection, addDoc, onSnapshot, deleteDoc, doc, Timestamp 
+import {
+  auth, db, appId, Timestamp
 } from './firebase';
+import { signInAnonymously, onAuthStateChanged } from 'firebase/auth';
+import { collection, addDoc, onSnapshot, deleteDoc, doc } from 'firebase/firestore';
 import { Home, List, Add, BarChart, Settings } from '@mui/icons-material';
 
 import LoadingScreen from './components/layout/LoadingScreen';
