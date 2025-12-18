@@ -1,16 +1,42 @@
-# React + Vite
+# Pocket Budget App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and intuitive personal finance tracker to help you manage your money with ease.
 
-Currently, two official plugins are available:
+## About The Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Pocket Budget is a web application built with React and Firebase that provides a clear overview of your financial life. Track your income, expenses, and see where your money is going with visual charts and categorized transactions.
 
-## React Compiler
+### Key Features:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*   **Dashboard:** Get a quick snapshot of your total balance, income, and expenses.
+*   **Transaction Tracking:** Easily add and view all your income and expense transactions.
+*   **Spending Insights:** A visual pie chart breaks down your spending by category.
+*   **Fixed Bills:** Manage your recurring monthly bills and mark them as paid.
+*   **Secure:** Uses Firebase for secure anonymous authentication to keep your financial data private.
+*   **Modern UI:** A clean and responsive user interface built with Material-UI.
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+To get a local copy up and running, follow these simple steps.
+
+### Prerequisites
+
+*   npm
+    ```sh
+    npm install npm@latest -g
+    ```
+
+### Installation
+
+1.  Clone the repo
+    ```sh
+    git clone https://github.com/humayoonrafei/Pocket-budget-app-.git
+    ```
+2.  Install NPM packages
+    ```sh
+    npm install
+    ```
+3.  Run the development server
+    ```sh
+    npm run dev
+    ```
