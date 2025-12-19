@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { createTheme, ThemeProvider, Container, AppBar, Toolbar, Typography, Box, BottomNavigation, BottomNavigationAction } from '@mui/material';
+import { createTheme, ThemeProvider, Container, AppBar, Toolbar, Typography, Box, Fab, IconButton } from '@mui/material';
 import {
   auth, db, appId, Timestamp
 } from './firebase';
@@ -24,6 +24,9 @@ const theme = createTheme({
     secondary: {
       main: '#ffab40',
     },
+    background: {
+      default: '#f4f5f7',
+    },
   },
   typography: {
     fontFamily: "'Poppins', sans-serif",
@@ -36,6 +39,14 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 16,
+        },
+      },
+    },
+    MuiFab: {
+      styleOverrides: {
+        root: {
+          background: 'linear-gradient(45deg, #7e57c2 30%, #ffab40 90%)',
+          boxShadow: '0 3px 5px 2px rgba(126, 87, 194, .3)',
         },
       },
     },
@@ -187,7 +198,7 @@ export default function App() {
 
   return (
     <ThemeProvider theme={theme}>
-      <Container maxWidth="sm" disableGutters sx={{ display: 'flex', flexDirection: 'column', height: '100vh', bgcolor: 'grey.100' }}>
+      <Container maxWidth="sm" disableGutters sx={{ display: 'flex', flexDirection: 'column', height: '100vh', bgcolor: 'background.default' }}>
         <AppBar position="static" color="transparent" elevation={0} sx={{ pt: 4, pb: 2, px: 2 }}>
           <Toolbar disableGutters>
             <Box sx={{ flexGrow: 1 }}>
@@ -197,24 +208,30 @@ export default function App() {
           </Toolbar>
         </AppBar>
 
-        <Box sx={{ flexGrow: 1, overflowY: 'auto', px: 1, pb: 10 }}>
+        <Box sx={{ flexGrow: 1, overflowY: 'auto', px: 1, pb: 12 }}>
           {renderContent()}
         </Box>
 
-        <BottomNavigation
-          showLabels
-          value={activeTab}
-          onChange={(event, newValue) => {
-            setActiveTab(newValue);
-          }}
-          sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, maxWidth: 'sm', margin: 'auto', borderTop: '1px solid rgba(0,0,0,0.1)' }}
-        >
-          <BottomNavigationAction label="Home" value="home" icon={<Home />} />
-          <BottomNavigationAction label="List" value="list" icon={<List />} />
-          <BottomNavigationAction label="Add" value="add" icon={<Add />} />
-          <BottomNavigationAction label="Chart" value="chart" icon={<BarChart />} />
-          <BottomNavigationAction label="Settings" value="settings" icon={<Settings />} />
-        </BottomNavigation>
+        <AppBar position="fixed" sx={{ top: 'auto', bottom: 0, background: 'white', borderTop: '1px solid rgba(0,0,0,0.1)' }}>
+          <Toolbar sx={{ display: 'flex', justifyContent: 'space-around' }}>
+            <IconButton color={activeTab === 'home' ? 'primary' : 'default'} onClick={() => setActiveTab('home')}>
+              <Home />
+            </IconButton>
+            <IconButton color={activeTab === 'list' ? 'primary' : 'default'} onClick={() => setActiveTab('list')}>
+              <List />
+            </IconButton>
+            <Fab color="secondary" aria-label="add" onClick={() => setActiveTab('add')} sx={{ position: 'absolute', top: -30, left: 0, right: 0, margin: '0 auto' }}>
+              <Add />
+            </Fab>
+            <Box sx={{ flexGrow: 0.5 }} />
+            <IconButton color={activeTab === 'chart' ? 'primary' : 'default'} onClick={() => setActiveTab('chart')}>
+              <BarChart />
+            </IconButton>
+            <IconButton color={activeTab === 'settings' ? 'primary' : 'default'} onClick={() => setActiveTab('settings')}>
+              <Settings />
+            </IconButton>
+          </Toolbar>
+        </AppBar>
       </Container>
     </ThemeProvider>
   );
